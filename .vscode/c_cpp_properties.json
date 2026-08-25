@@ -1,0 +1,18 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "${env:USERPROFILE}/AppData/Local/Arduino15/packages/arduino/hardware/renesas_uno/*/cores/arduino/**",
+                "${env:USERPROFILE}/AppData/Local/Arduino15/packages/arduino/hardware/renesas_uno/*/libraries/**",
+                "${env:USERPROFILE}/AppData/Local/Arduino15/packages/arduino/hardware/renesas_uno/*/variants/UNOWIFIR4/**",
+                "${workspaceFolder}/Arduino/**"
+            ],
+            "compilerPath": "${env:USERPROFILE}\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4\\bin\\arm-none-eabi-g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}

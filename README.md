@@ -1,6 +1,6 @@
-# Arduino Continuous Over-The-Air updates
+# Arduino Continuous Over-The-Air Deployment
 
-How far can Continuous Integration/Continuous Delivery (CI/CD) and over-the-air (OTA) updates be applied to a simple Arduino sketch?
+How far can Continuous Integration/Continuous Deployment (CI/CD) and over-the-air (OTA) updates be applied to a simple Arduino sketch?
 
 
 ## 0) Start with the most basic sketch - Blink
@@ -49,10 +49,20 @@ You don't want to periodically download and flash the (eventually updated) firmw
 
 ### Notes
 
-Keeping the metadata as small as possible is important, since this file will be frequently downloaded to and parsed on a embedded device with limited RAM and CPU capabilities.
+Keeping the metadata as small as possible is important, since this file will be frequently downloaded to and parsed on an embedded device with limited RAM and CPU capabilities.
 
 | URL                                                                           | Type | Size     | Suitability |
 |-------------------------------------------------------------------------------|------|----------|-------------|
-| https://github.com/mast-eu/ArduinoCOTA/releases/latest                        | HTML | > 200 kB | 🟠 Larger than the RAM of an Arduino. |
-| https://api.github.com/repos/mast-eu/ArduinoCOTA/releases/latest              | JSON | ~ 3.5 kB | 🟡 Fits into the RAM of _newer_ Arduinos, but can be further reduced. |
-| https://github.com/mast-eu/ArduinoCOTA/releases/latest/download/metadata.json | JSON | < 0.2 kB | 🟢 Small and easy to parse. |
+| https://github.com/mast-eu/ArduinoCOTA/releases/latest                        | HTML | ~ 140 kB | 🟠 Larger than the RAM of an Arduino. |
+| https://api.github.com/repos/mast-eu/ArduinoCOTA/releases/latest              | JSON | ~ 6 kB   | 🟡 Fits into the RAM of _newer_ Arduinos, but can be further reduced. |
+| https://github.com/mast-eu/ArduinoCOTA/releases/latest/download/metadata.json | JSON | ~ 0.2 kB | 🟢 Small and easy to parse. |
+
+## 3) Continuous (OTA) Deployment:
+
+### 3.1) Periodic update checks
+
+Github.com uses redirecting, therefore the code must follow these to obtain the actual resource:
+
+1. `https://github.com/mast-eu/ArduinoCOTA/releases/latest/download/metadata.json` ->
+2. `https://github.com/mast-eu/ArduinoCOTA/releases/download/v0.1.0/metadata.json` ->
+3. `https://release-assets.githubusercontent.com/<short-lived URL>`

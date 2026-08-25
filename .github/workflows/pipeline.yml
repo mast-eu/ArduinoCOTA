@@ -37,7 +37,9 @@ jobs:
             - --export-binaries
           cli-version: latest
           fqbn: 'arduino:renesas_uno:unor4wifi'
-          libraries: ''
+          libraries: |
+            - name: ArduinoHTTPClient
+            - name: ArduinoJson
           sketch-paths: ./Blink/Blink.ino
           verbose: true
 
